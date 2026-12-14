@@ -1,0 +1,17 @@
+<Menu@BoxLayout>:
+    screen_manager: None
+    size_hint_y: None
+    height: dp(56)
+    spacing: dp(5)
+
+    Button:
+        text: "планы"
+        on_release: root.screen_manager.current = "plan"
+
+    Button:
+        text: "финансы"
+        on_release: root.screen_manager.current = "finance"
+
+    Button:
+        text: "лк"
+        on_release: root.screen_manager.current = "account"

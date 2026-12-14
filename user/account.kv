@@ -1,0 +1,132 @@
+<AccountScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 8
+
+        canvas.before:
+            Color:
+                rgba: 0.25, 0.20, 0.31, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            size_hint_y: None
+            height: 55
+            font_size: 26
+            bold: True
+            color: 1, 1, 1, 1
+            text: "Мой аккаунт"
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: 15
+            spacing: 5
+
+            canvas.before:
+                Color:
+                    rgba: 0.55, 0.48, 0.63, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [18]
+
+            Label:
+                size_hint_y: None
+                height: 35
+                font_size: 17
+                color: 1, 1, 1, 1
+                text: "Электронная почта"
+
+            TextInput:
+                id: email
+                multiline: False
+                size_hint_y: None
+                height: 45
+                font_size: 16
+                hint_text: "Электронная почта"
+                background_color: 1, 1, 1, 1
+                foreground_color: 0.15, 0.13, 0.17, 1
+                hint_text_color: 0.5, 0.48, 0.53, 1
+
+            Label:
+                size_hint_y: None
+                height: 35
+                font_size: 17
+                color: 1, 1, 1, 1
+                text: "Имя"
+
+            TextInput:
+                id: first_name
+                multiline: False
+                size_hint_y: None
+                height: 45
+                font_size: 16
+                hint_text: "Имя"
+                background_color: 1, 1, 1, 1
+                foreground_color: 0.15, 0.13, 0.17, 1
+                hint_text_color: 0.5, 0.48, 0.53, 1
+
+            Label:
+                size_hint_y: None
+                height: 35
+                font_size: 17
+                color: 1, 1, 1, 1
+                text: "Фамилия"
+
+            TextInput:
+                id: last_name
+                multiline: False
+                size_hint_y: None
+                height: 45
+                font_size: 16
+                hint_text: "Фамилия"
+                background_color: 1, 1, 1, 1
+                foreground_color: 0.15, 0.13, 0.17, 1
+                hint_text_color: 0.5, 0.48, 0.53, 1
+
+            Label:
+                size_hint_y: None
+                height: 35
+                font_size: 17
+                color: 1, 1, 1, 1
+                text: "Номер телефона"
+
+            TextInput:
+                id: phone_number
+                multiline: False
+                size_hint_y: None
+                height: 45
+                font_size: 16
+                hint_text: "Номер телефона"
+                background_color: 1, 1, 1, 1
+                foreground_color: 0.15, 0.13, 0.17, 1
+                hint_text_color: 0.5, 0.48, 0.53, 1
+
+        Button:
+            text: "Карты"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.43, 0.40, 0.48, 1
+            on_release: root.manager.current = "card_add"
+
+        Button:
+            text: "Сохранить изменения"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.35, 0.27, 0.45, 1
+            on_release: root.save_changes()
+
+        Button:
+            text: "Выйти из аккаунта"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.43, 0.40, 0.48, 1
+            on_release: root.logout()
+
+        Menu:
+            screen_manager: root.manager

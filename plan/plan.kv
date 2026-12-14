@@ -1,0 +1,103 @@
+<EditExpenseButton@Button>:
+    text: ""
+    size_hint: None, None
+    size: dp(36), dp(36)
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+
+    canvas.before:
+        Color:
+            rgba: 0.35, 0.27, 0.45, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [10]
+
+    Image:
+        source: "images/edit.webp"
+        size_hint: None, None
+        size: dp(22), dp(22)
+        center: root.center
+
+
+<DeleteExpenseButton@Button>:
+    text: ""
+    size_hint: None, None
+    size: dp(36), dp(36)
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+
+    canvas.before:
+        Color:
+            rgba: 0.35, 0.27, 0.45, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [10]
+
+    Image:
+        source: "images/delete.webp"
+        size_hint: None, None
+        size: dp(22), dp(22)
+        center: root.center
+
+
+<PlanScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 12
+        spacing: 10
+
+        canvas.before:
+            Color:
+                rgba: 0.25, 0.20, 0.31, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: 8
+            spacing: 6
+
+            canvas.before:
+                Color:
+                    rgba: 0.55, 0.48, 0.63, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+            Label:
+                font_size: 22
+                size_hint_y: None
+                height: 38
+                bold: True
+                color: 1, 1, 1, 1
+                text: "Мои планы на расходы"
+
+            ScrollView:
+                do_scroll_x: False
+
+                GridLayout:
+                    id: expenses_table
+                    cols: 7
+                    spacing: 3
+                    padding: 8
+                    size_hint_y: None
+                    height: self.minimum_height
+                    row_default_height: 48
+                    row_force_default: True
+
+            Button:
+                text: "+ Добавить"
+                size_hint_y: None
+                height: 42
+                background_normal: ""
+                background_color: 0.35, 0.27, 0.45, 1
+                on_release: root.manager.current = "plan_add_expense"
+
+        Menu:
+            screen_manager: root.manager

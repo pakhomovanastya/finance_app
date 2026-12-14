@@ -1,0 +1,130 @@
+<FinanceAddScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 15
+
+        canvas.before:
+            Color:
+                rgba: 0.25, 0.20, 0.31, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            size_hint_y: None
+            height: 65
+            font_size: 25
+            bold: True
+            color: 1, 1, 1, 1
+            text: "Новая операция"
+
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: 18
+                spacing: 12
+
+                canvas.before:
+                    Color:
+                        rgba: 0.55, 0.48, 0.63, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+                Label:
+                    size_hint_y: None
+                    height: 45
+                    font_size: 19
+                    bold: True
+                    color: 1, 1, 1, 1
+                    text: "Информация о расходе"
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 16
+                    color: 1, 1, 1, 1
+                    text: "Выберите карту"
+
+                Spinner:
+                    id: card
+                    text: "Выберите карту"
+                    values: []
+                    size_hint_y: None
+                    height: 50
+                    font_size: 16
+                    background_normal: ""
+                    background_color: 1, 1, 1, 1
+                    color: 0.15, 0.13, 0.17, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 16
+                    color: 1, 1, 1, 1
+                    text: "Выберите категорию"
+
+                Spinner:
+                    id: category
+                    text: "Выберите категорию"
+                    values: []
+                    size_hint_y: None
+                    height: 50
+                    font_size: 16
+                    background_normal: ""
+                    background_color: 1, 1, 1, 1
+                    color: 0.15, 0.13, 0.17, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 16
+                    color: 1, 1, 1, 1
+                    text: "Сумма расхода"
+
+                TextInput:
+                    id: summa
+                    multiline: False
+                    size_hint_y: None
+                    height: 50
+                    font_size: 16
+                    hint_text: "Введите сумму"
+                    padding: 12, 12
+                    background_normal: ""
+                    background_active: ""
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+                    hint_text_color: 0.5, 0.48, 0.53, 1
+
+                Widget:
+                    size_hint_y: None
+                    height: 8
+
+                Button:
+                    text: "Сохранить операцию"
+                    size_hint_y: None
+                    height: 50
+                    font_size: 16
+                    bold: True
+                    background_normal: ""
+                    background_color: 0.35, 0.27, 0.45, 1
+                    on_release: root.add_finance()
+
+                Button:
+                    text: "Назад"
+                    size_hint_y: None
+                    height: 45
+                    font_size: 15
+                    background_normal: ""
+                    background_color: 0.43, 0.40, 0.48, 1
+                    on_release: root.manager.current = "finance"
+
+        Widget:
+            size_hint_y: 0.15

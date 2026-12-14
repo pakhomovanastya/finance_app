@@ -1,0 +1,148 @@
+<PlanAddExpenseScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 8
+
+        canvas.before:
+            Color:
+                rgba: 0.25, 0.20, 0.31, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            size_hint_y: None
+            height: 55
+            font_size: 26
+            bold: True
+            color: 1, 1, 1, 1
+            text: "Добавить расход в планы"
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: 15
+                spacing: 5
+
+                canvas.before:
+                    Color:
+                        rgba: 0.55, 0.48, 0.63, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [18]
+
+                Label:
+                    size_hint_y: None
+                    height: 35
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Название"
+
+                TextInput:
+                    id: name
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите название"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+                    hint_text_color: 0.5, 0.48, 0.53, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 35
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Категория"
+
+                Spinner:
+                    id: category_id
+                    text: "Выберите категорию"
+                    values: []
+                    size_hint_y: None
+                    height: 45
+                    background_normal: ""
+                    background_color: 1, 1, 1, 1
+                    color: 0.15, 0.13, 0.17, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 35
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Стоимость"
+
+                TextInput:
+                    id: summa
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите стоимость"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+                    hint_text_color: 0.5, 0.48, 0.53, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 35
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Год"
+
+                TextInput:
+                    id: year
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите год"
+                    input_filter: "int"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+                    hint_text_color: 0.5, 0.48, 0.53, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 35
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Месяц"
+
+                TextInput:
+                    id: month
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите месяц от 1 до 12"
+                    input_filter: "int"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+                    hint_text_color: 0.5, 0.48, 0.53, 1
+
+        Button:
+            text: "Сохранить"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.35, 0.27, 0.45, 1
+            on_release: root.add_expense()
+
+        Button:
+            text: "Назад"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.43, 0.40, 0.48, 1
+            on_release: root.manager.current = "plan"
+
+        Menu:
+            screen_manager: root.manager

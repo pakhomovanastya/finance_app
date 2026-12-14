@@ -1,0 +1,140 @@
+<RegistrationScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 8
+
+        canvas.before:
+            Color:
+                rgba: 0.25, 0.20, 0.31, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            size_hint_y: None
+            height: 52
+            font_size: 24
+            bold: True
+            color: 1, 1, 1, 1
+            text: "Регистрация"
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: 15
+                spacing: 8
+
+                canvas.before:
+                    Color:
+                        rgba: 0.55, 0.48, 0.63, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [18]
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Электронная почта"
+
+                TextInput:
+                    id: email
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите вашу почту"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Имя"
+
+                TextInput:
+                    id: first_name
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите имя"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Фамилия"
+
+                TextInput:
+                    id: last_name
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите фамилию"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Номер телефона"
+
+                TextInput:
+                    id: phone_number
+                    multiline: False
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Введите номер телефона"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+
+                Label:
+                    size_hint_y: None
+                    height: 30
+                    font_size: 17
+                    color: 1, 1, 1, 1
+                    text: "Пароль"
+
+                TextInput:
+                    id: password
+                    multiline: False
+                    password: True
+                    size_hint_y: None
+                    height: 45
+                    font_size: 16
+                    hint_text: "Придумайте пароль"
+                    background_color: 1, 1, 1, 1
+                    foreground_color: 0.15, 0.13, 0.17, 1
+
+        Button:
+            text: "Зарегистрироваться"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.35, 0.27, 0.45, 1
+            on_release: root.register()
+
+        Button:
+            text: "Назад ко входу"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.43, 0.40, 0.48, 1
+            on_release: root.manager.current = "login"

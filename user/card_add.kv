@@ -1,0 +1,86 @@
+<CardAddScreen>:
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 12
+
+        canvas.before:
+            Color:
+                rgba: 0.25, 0.20, 0.31, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            size_hint_y: None
+            height: 55
+            font_size: 26
+            bold: True
+            color: 1, 1, 1, 1
+            text: "Мои карты"
+
+        GridLayout:
+            id: table
+            cols: 2
+            spacing: 5
+            padding: 10
+            size_hint_y: None
+            height: self.minimum_height
+            row_default_height: 45
+            row_force_default: True
+
+            canvas.before:
+                Color:
+                    rgba: 0.55, 0.48, 0.63, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+            Label:
+                text: "ID"
+                bold: True
+                color: 1, 1, 1, 1
+                font_size: 16
+
+            Label:
+                text: "Название карты"
+                bold: True
+                color: 1, 1, 1, 1
+                font_size: 16
+
+        Label:
+            size_hint_y: None
+            height: 45
+            font_size: 22
+            bold: True
+            color: 1, 1, 1, 1
+            text: "Добавление карты"
+
+        TextInput:
+            id: card
+            multiline: False
+            size_hint_y: None
+            height: 45
+            font_size: 16
+            hint_text: "Введите название карты"
+            background_color: 1, 1, 1, 1
+            foreground_color: 0.15, 0.13, 0.17, 1
+            hint_text_color: 0.5, 0.48, 0.53, 1
+
+        Button:
+            text: "Сохранить"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.43, 0.40, 0.48, 1
+            on_release: root.card_add()
+
+        Button:
+            text: "Назад"
+            size_hint_y: None
+            height: 48
+            background_normal: ""
+            background_color: 0.35, 0.27, 0.45, 1
+            on_release: root.manager.current = "account"

@@ -1,0 +1,135 @@
+#:include menu.kv
+#:include user/registration.kv
+#:include user/account.kv
+#:include plan/plan.kv
+#:include plan/plan_add_expense.kv
+#:include finance/finance.kv
+#:include finance/finance_add.kv
+#:include finance/plan_income_add.kv
+#:include user/card_add.kv
+#:include plan/plan_edit_expense.kv
+
+<LoginScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        canvas.before:
+            Color:
+                rgba: 0.25, 0.20, 0.31, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Widget:
+            size_hint_y: 0.5
+
+        Label:
+            size_hint_y: None
+            height: 55
+            font_size: 26
+            bold: True
+            color: 1, 1, 1, 1
+            text: "Вход в аккаунт"
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: None, None
+            size: 350, 330
+            pos_hint: {"center_x": 0.5}
+            padding: 20
+            spacing: 10
+
+            canvas.before:
+                Color:
+                    rgba: 0.55, 0.48, 0.63, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [18]
+
+            Label:
+                size_hint_y: None
+                height: 30
+                font_size: 17
+                color: 1, 1, 1, 1
+                text: "Электронная почта"
+
+            TextInput:
+                id: email
+                multiline: False
+                size_hint_y: None
+                height: 48
+                hint_text: "Введите вашу почту"
+                background_color: 1, 1, 1, 1
+                foreground_color: 0.15, 0.13, 0.17, 1
+                hint_text_color: 0.5, 0.48, 0.53, 1
+
+            Label:
+                size_hint_y: None
+                height: 30
+                font_size: 17
+                color: 1, 1, 1, 1
+                text: "Пароль"
+
+            TextInput:
+                id: password
+                multiline: False
+                password: True
+                size_hint_y: None
+                height: 48
+                hint_text: "Введите пароль"
+                background_color: 1, 1, 1, 1
+                foreground_color: 0.15, 0.13, 0.17, 1
+                hint_text_color: 0.5, 0.48, 0.53, 1
+
+            Button:
+                text: "Войти"
+                size_hint_y: None
+                height: 48
+                background_normal: ""
+                background_color: 0.35, 0.27, 0.45, 1
+                on_release: root.login()
+
+            Button:
+                text: "Зарегистрироваться"
+                size_hint_y: None
+                height: 48
+                background_normal: ""
+                background_color: 0.43, 0.40, 0.48, 1
+                on_release: root.manager.current = "registration"
+
+        Widget:
+            size_hint_y: 0.5
+
+ScreenManager:
+    LoginScreen:
+        name: "login"
+
+    RegistrationScreen:
+        name: "registration"
+
+    AccountScreen:
+        name: "account"
+
+    PlanScreen:
+        name: "plan"
+
+    PlanAddExpenseScreen:
+        name: "plan_add_expense"
+
+    FinanceScreen:
+        name: "finance"
+
+    FinanceAddScreen:
+        name: "finance_add"
+
+    CardAddScreen:
+        name: "card_add"
+
+    PlanIncomeAddScreen:
+        name: "plan_income_add"
+
+    PlanEditExpenseScreen:
+        name: "plan_edit_expense"
