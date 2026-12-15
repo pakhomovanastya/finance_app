@@ -1,12 +1,16 @@
-<div align="center">
+<h1 align="center">
+  💰 Приложение для учёта личных финансов
+</h1>
 
-# 💰 Приложение для учёта личных финансов
+<p align="center">
+  Десктопное приложение для учёта и планирования личных финансов.
+</p>
 
-**Планирование расходов · Учёт доходов · Управление финансами**
-
-</div>
-
-Десктопное приложение для учёта и планирования личных финансов. Позволяет вести список расходов, добавлять банковские карты и записывать планируемые доходы.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Kivy-3D8ECC?style=flat">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white">
+</p>
 
 ## Скриншоты
 
