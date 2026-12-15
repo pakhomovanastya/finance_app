@@ -6,7 +6,7 @@
 
 ### План расходов
 
-![План расходов](screenshots/plan.png)
+<img src="screenshots/plan.png" width="600">
 
 ### Добавление расхода
 
@@ -48,6 +48,45 @@
 | `notification.py` | Всплывающие уведомления |
 | `images/` | Изображения и иконки интерфейса |
 | `screenshots/` | Скриншоты приложения |
+
+personal-finance-app/
+│
+├── database/
+│   └── models.py
+│
+├── finance/
+│   ├── finance.py
+│   ├── finance.kv
+│   ├── finance_add.py
+│   ├── finance_add.kv
+│   ├── plan_income_add.py
+│   └── plan_income_add.kv
+│
+├── plan/
+│   ├── plan.py
+│   ├── plan.kv
+│   ├── plan_add_expense.py
+│   ├── plan_add_expense.kv
+│   ├── plan_edit_expense.py
+│   └── plan_edit_expense.kv
+│
+├── user/
+│   ├── login.py
+│   ├── registration.py
+│   ├── registration.kv
+│   ├── account.py
+│   ├── account.kv
+│   ├── card_add.py
+│   └── card_add.kv
+│
+├── images/
+├── screenshots/
+│
+├── main.py
+├── main.kv
+├── menu.kv
+├── notification.py
+└── README.md
 
 Файлы `.py` отвечают за логику приложения, а файлы `.kv` — за расположение и оформление элементов интерфейса.
 
