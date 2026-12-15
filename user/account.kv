@@ -1,3 +1,6 @@
+# Интерфейс личного кабинета пользователя
+# содержит поля личных данных и кнопки управления аккаунтом
+
 <AccountScreen>:
     BoxLayout:
         orientation: "vertical"
@@ -127,6 +130,7 @@
             background_normal: ""
             background_color: 0.43, 0.40, 0.48, 1
             on_release: root.logout()
-
+        
+        # Завершение пользовательской сессии
         Menu:
             screen_manager: root.manager

@@ -1,13 +1,13 @@
 from kivy.app import App
-from kivy.uix.label import Label
 from kivy.uix.screenmanager import Screen
-from database.models import database, UserApp, Expense, Category
-from kivy.uix.popup import Popup
-from kivy.metrics import dp, sp
+from database.models import database, Expense, Category
 from peewee import DatabaseError, DoesNotExist
 from notification import Notification
 
 class PlanEditExpenseScreen(Screen, Notification):
+    """Экран редактирования ранее созданного запланированного расхода"""
+    
+    # id записи, которую необходимо отредактировать
     expense_id = None
     def on_pre_enter(self, *args):
         self.load_categories()
@@ -15,6 +15,7 @@ class PlanEditExpenseScreen(Screen, Notification):
             self.load_expense()
 
     def load_categories(self):
+        """Заполняет выпадающий список категориями расходов"""
         try:
             with database.connection_context():
                 categories = Category.select().order_by(Category.priority)
@@ -23,12 +24,16 @@ class PlanEditExpenseScreen(Screen, Notification):
             self.show_error("Не удалось загрузить категории")
 
     def load_expense(self):
+        """Находит расход и отображает его данные в полях формы"""
+
         user = App.get_running_app().current_user
         try:
             with database.connection_context():
+                # получаем запись расходов текущего пользователя
                 expense = Expense.get(
                     (Expense.id == self.expense_id) &
                     (Expense.user == user))
+                # заполняем форму текущими значениями записи
                 self.ids.name.text = expense.name
                 self.ids.summa.text = str(expense.summa)
                 self.ids.category_id.text = expense.category.name
@@ -36,23 +41,73 @@ class PlanEditExpenseScreen(Screen, Notification):
                 self.ids.month.text = str(expense.month)
         except DoesNotExist:
             self.show_error("Расход не найден")
+        except DatabaseError:
+            self.show_error("Не удалось загрузить расход")
 
     def update_expanse(self):
-        user =  App.get_running_app().current_user
+        """Проверяет и сохраняет изменения выбранного расхода."""
+
+        user = App.get_running_app().current_user
+
+        if user is None:
+            self.manager.current = "login"
+            return
+
+        # Получаем значения полей формы.
+        name = self.ids.name.text.strip()
+        summa = self.ids.summa.text.strip().replace(",", ".")
+        category_name = self.ids.category_id.text.strip()
+        year = self.ids.year.text.strip()
+        month = self.ids.month.text.strip()
+
+        if (
+            not name or
+            not summa or
+            not year or
+            not month or
+            category_name == "Выберите категорию"
+        ):
+            self.show_error("Заполните все поля")
+            return
+
         try:
+            # Преобразуем значения в нужные типы.
+            summa = float(summa)
+            year = int(year)
+            month = int(month)
+
+            if summa <= 0:
+                self.show_error("Стоимость должна быть больше нуля")
+                return
+
+            if not 2000 <= year <= 2100:
+                self.show_error("Проверьте введённый год")
+                return
+
+            if not 1 <= month <= 12:
+                self.show_error("Месяц должен быть от 1 до 12")
+                return
+
             with database.connection_context():
-                expense = Expense.get((Expense.id == self.expense_id) & (Expense.user == user))
+                # Проверяем принадлежность записи текущему пользователю.
+                expense = Expense.get(
+                    (Expense.id == self.expense_id) &
+                    (Expense.user == user)
+                )
 
-                expense.name = self.ids.name.text
-                expense.summa = float(self.ids.summa.text.replace(",", "."))
+                category = Category.get(
+                    Category.name == category_name
+                )
 
-                category = Category.get((Category.name == self.ids.category_id.text))
-
+                # Обновляем значения и сохраняем запись.
+                expense.name = name
+                expense.summa = summa
                 expense.category = category
-                expense.year = int(self.ids.year.text)
-                expense.month = int(self.ids.month.text)
+                expense.year = year
+                expense.month = month
                 expense.save()
-                self.manager.current = "plan"
+
+            self.manager.current = "plan"
 
         except DoesNotExist:
             self.show_error("Расход или категория не найдены")

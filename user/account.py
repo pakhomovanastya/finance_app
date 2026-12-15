@@ -1,16 +1,16 @@
 import re
 from kivy.app import App
-from kivy.uix.label import Label
-from kivy.metrics import dp
 from kivy.uix.screenmanager import Screen
 from database.models import database
-from kivy.uix.popup import Popup
 from peewee import IntegrityError, DatabaseError
 from kivymd.uix.snackbar import MDSnackbar, MDSnackbarText
 from kivy.metrics import dp
 from notification import Notification
 
 class AccountScreen(Screen, Notification):
+    """Экран личного кабинета пользователя. 
+    Позволяет просматривать и изменять личные данные пользователя."""
+
     def on_pre_enter(self):
         user = App.get_running_app().current_user
 
@@ -18,6 +18,7 @@ class AccountScreen(Screen, Notification):
             self.manager.current = "login"
             return
 
+        # Заполняем поля формы данными из базы данных
         self.ids.email.text = user.email
         self.ids.first_name.text = user.first_name
         self.ids.last_name.text = user.last_name
@@ -56,6 +57,7 @@ class AccountScreen(Screen, Notification):
 
         try:
             with database.connection_context():
+                # Обновляем данные текущего пользователя.
                 user.email = email
                 user.first_name = first_name
                 user.last_name = last_name
@@ -82,5 +84,8 @@ class AccountScreen(Screen, Notification):
             self.show_error("Не удалось подключиться к базе данных")
 
     def logout(self):
+        """Завершает текущую пользовательскую сессию"""
+
+        # Удаляем ссылку на авторизованного пользователя
         App.get_running_app().current_user = None
         self.manager.current = "login"

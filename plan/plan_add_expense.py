@@ -1,32 +1,35 @@
 from kivy.app import App
-from kivy.uix.label import Label
 from kivy.uix.screenmanager import Screen
-from database.models import database, UserApp, Expense, Category
-from kivy.uix.popup import Popup
-from kivy.metrics import dp, sp
+from database.models import database, Expense, Category
 from peewee import DatabaseError, DoesNotExist
 from notification import Notification
 
 class PlanAddExpenseScreen(Screen, Notification):
+    """Экран добавления нового запланированного расхода"""
+
     expense_id = None
     def on_pre_enter(self, *args):
+        """При открытии формы загружает доступные категории"""
         self.load_categories()
 
     def load_categories(self):
         try:
             with database.connection_context():
                 categories = Category.select().order_by(Category.priority)
+                # Передаём названия категорий в Spinner
                 self.ids.category_id.values = [category.name for category in categories]
         except DatabaseError:
             self.show_error("Не удалось загрузить категории")
 
     def add_expense(self):
+        """Проверяет введённые данные и создаёт план расхода"""
         user = App.get_running_app().current_user
         
         if user is None:
             self.manager.current = "login"
             return
-        
+
+        # Получаем данные из полей формы
         name = self.ids.name.text.strip()
         summa = self.ids.summa.text.strip()
         category_name = self.ids.category_id.text.strip()
@@ -60,6 +63,8 @@ class PlanAddExpenseScreen(Screen, Notification):
         try:
             with database.connection_context():
                 category = Category.get(Category.name == category_name)
+
+                # если указан ID, обновляем существующую запись. в обычном режиме создания expense_id равен None
                 if self.expense_id is not None:
                     expense = Expense.get(
                         (Expense.id == self.expense_id) &
@@ -71,6 +76,7 @@ class PlanAddExpenseScreen(Screen, Notification):
                     expense.month = month
                     expense.save()
                 else:
+                    # Создаём новый план расхода
                     Expense.create(
                         name=name,
                         summa=summa,
@@ -79,6 +85,7 @@ class PlanAddExpenseScreen(Screen, Notification):
                         month=month,
                         user=user)
 
+            # Очищаем поля после успешного сохранения
             self.ids.name.text = ""
             self.ids.summa.text = ""
             self.ids.category_id.text = "Выберите категорию"

@@ -1,25 +1,27 @@
 import re
-from kivy.uix.label import Label
 from kivy.metrics import dp
 from kivy.uix.screenmanager import Screen
 from database.models import database, UserApp
 from argon2 import PasswordHasher
-from kivy.uix.popup import Popup
 from peewee import IntegrityError, DatabaseError
 from kivymd.uix.snackbar import MDSnackbar, MDSnackbarText
-from kivy.metrics import dp
 from kivy.clock import Clock
 from notification import Notification
 
+# для безопасного хеширования паролей
 ph = PasswordHasher()
 
 class RegistrationScreen(Screen, Notification):
+    """Экран регистрации нового пользователя. 
+    Проверяет регистрационные данные и создаёт нового пользователя."""
+
     def register(self):
-        email =self.ids.email.text
-        first_name =self.ids.first_name.text
-        last_name =self.ids.last_name.text
-        phone_number =self.ids.phone_number.text
-        password =self.ids.password.text
+        # Получаем значения из полей формы
+        email = self.ids.email.text
+        first_name = self.ids.first_name.text
+        last_name = self.ids.last_name.text
+        phone_number = self.ids.phone_number.text
+        password = self.ids.password.text
 
         if not all([email,first_name, last_name, phone_number, password]):
             self.show_warning("Ошибка регистрации", "Незаполнены все поля")
@@ -50,6 +52,7 @@ class RegistrationScreen(Screen, Notification):
 
         try:
             with database.connection_context():
+                # Создаём пользователя. Пароль сохраняется в виде хеша, сформированного библиотекой Argon2
                 user_app = UserApp.create(
                     email=email,
                     first_name=first_name, 
@@ -69,10 +72,10 @@ class RegistrationScreen(Screen, Notification):
                     size = (dp(300), dp(50))
                 ).open()
 
+                # Через три секунды возвращаем пользователя на экран входа
                 Clock.schedule_once(lambda dt: setattr(self.manager, "current", "login"), 3)
 
         except IntegrityError:
             self.show_warning("Ошибка регистрации", "Не удалось сохранить пользователя")       
-            # TODO определить что за ошибка и вывести в более конкретное уведомления
         except DatabaseError:
             self.show_warning("Ошибка регистрации", "Не удалось подключиться к базе данных")

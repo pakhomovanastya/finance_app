@@ -1,9 +1,7 @@
 from kivy.app import App
 from kivy.uix.label import Label
 from kivy.uix.screenmanager import Screen
-from database.models import database, UserApp, Finance, Card, PlanIncome
-from argon2.exceptions import VerificationError, InvalidHashError
-from kivy.uix.popup import Popup
+from database.models import database, Finance, Card, PlanIncome
 from peewee import DatabaseError, DoesNotExist
 from kivy.metrics import sp
 from notification import Notification
@@ -11,6 +9,8 @@ from kivy.factory import Factory
 
 
 class FinanceScreen(Screen, Notification):
+    """Экран просмотра фактических расходов и запланированных доходов"""
+
     def on_pre_enter(self, *args):
         self.load_finance()
 
@@ -23,6 +23,7 @@ class FinanceScreen(Screen, Notification):
 
         try:
             with database.connection_context():
+                # Получаем операции, связанные с картами пользователя
                 finance = (
                     Finance.select(Finance, Card)
                     .join(Card)
@@ -31,6 +32,7 @@ class FinanceScreen(Screen, Notification):
                 )
                 self.show_finance(finance)
 
+                # Получаем запланированные доходы пользователя
                 incomes = (
                     PlanIncome.select()
                     .where(PlanIncome.user == user)
@@ -42,19 +44,13 @@ class FinanceScreen(Screen, Notification):
             self.show_error("Не удалось загрузить данные из базы данных")
 
     def delete_finance(self, finance_id):
+        """Удаляет выбранную финансовую операцию"""
         user = App.get_running_app().current_user
 
         try:
             with database.connection_context():
-                operation = (
-                    Finance.select()
-                    .join(Card)
-                    .where(
-                        (Finance.id == finance_id) &
-                        (Card.user == user)
-                    )
-                    .get()
-                )
+                # Через связь с Card проверяем владельца операции
+                operation = (Finance.select().join(Card).where((Finance.id == finance_id) & (Card.user == user)).get())
                 operation.delete_instance()
 
             self.load_finance()
@@ -65,10 +61,12 @@ class FinanceScreen(Screen, Notification):
             self.show_error("Не удалось удалить расход")
 
     def delete_income(self, income_id):
+        """Удаляет выбранную запись о запланированном доходе"""
         user = App.get_running_app().current_user
 
         try:
             with database.connection_context():
+                # Удаляем доход только в том случае, если он принадлежит текущему пользователю
                 income = PlanIncome.get(
                     (PlanIncome.id == income_id) &
                     (PlanIncome.user == user)
@@ -83,6 +81,7 @@ class FinanceScreen(Screen, Notification):
             self.show_error("Не удалось удалить доход")
 
     def show_finance(self, finance):
+        """Создаёт таблицу фактических расходов"""
         table = self.ids.finance_table
         table.clear_widgets()
 
@@ -128,6 +127,7 @@ class FinanceScreen(Screen, Notification):
             table.add_widget(button_delete)
 
     def show_incomes(self, incomes):
+        """Создаёт таблицу запланированных доходов"""
         table = self.ids.plan_income_table
         table.clear_widgets()
 

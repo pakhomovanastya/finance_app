@@ -1,13 +1,19 @@
+# Главный файл интерфейса приложения
+# подключает KVфайлы отдельных экранов и регистрирует их в ScreenManager
+
 #:include menu.kv
+
 #:include user/registration.kv
 #:include user/account.kv
+#:include user/card_add.kv
+
 #:include plan/plan.kv
 #:include plan/plan_add_expense.kv
+#:include plan/plan_edit_expense.kv
+
 #:include finance/finance.kv
 #:include finance/finance_add.kv
 #:include finance/plan_income_add.kv
-#:include user/card_add.kv
-#:include plan/plan_edit_expense.kv
 
 <LoginScreen>:
     BoxLayout:
@@ -103,6 +109,8 @@
         Widget:
             size_hint_y: 0.5
 
+# Главный менеджер экранов приложения
+# позволяет переключаться между экранами по их именам
 ScreenManager:
     LoginScreen:
         name: "login"
