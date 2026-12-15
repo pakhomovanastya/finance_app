@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="screenshots/banner.png" width="100%">
+  <img src="screenshots/banner.png" width="50%">
 </p>
 
 <h1 align="center">
-  💰 Приложение для учёта личных финансов
+  Приложение для учёта личных финансов
 </h1>
 
 <p align="center">
