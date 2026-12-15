@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="screenshots/banner.png" width="50%">
+  <img src="screenshots/banner.png" width="80%">
 </p>
 
 <h1 align="center">
